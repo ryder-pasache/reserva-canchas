@@ -29,7 +29,12 @@ class BookingIntegrationTest {
     }
     @Test void confirmsSectorAndClosesOverlappingConfigurationsOnly() {
         long a=id(create(1,"900000001")),half=id(create(5,"900000002")),full=id(create(7,"900000003")),other=id(create(3,"900000004"));
-        service.confirm(a,payment(a),"admin");
+        var confirmation=service.confirm(a,payment(a),"admin");
+        assertEquals(2,confirmation.get("closedRequests"));
+        var affected=(java.util.List<Map<String,Object>>)confirmation.get("affectedRequests");
+        assertEquals(2,affected.size());
+        assertTrue(affected.stream().anyMatch(r->r.get("id").equals(half)&&r.get("phone").equals("900000002")));
+        assertTrue(affected.stream().anyMatch(r->r.get("id").equals(full)&&r.get("phone").equals("900000003")));
         assertEquals("RESERVED",service.detail(a,"admin").get("status"));
         assertEquals("UNAVAILABLE",service.detail(half,"admin").get("status"));
         assertEquals("UNAVAILABLE",service.detail(full,"admin").get("status"));

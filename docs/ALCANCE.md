@@ -12,14 +12,14 @@ Integrar selección pública de horarios con atención humana por WhatsApp y una
 4. Abrir el panel, localizar ambas solicitudes y mostrar la coincidencia.
 5. Marcar una pendiente de pago. Mostrar que la web sigue ofreciendo el horario.
 6. Registrar el pago completo y confirmar la primera.
-7. Mostrar el cierre automático de la segunda, el historial y la ocupación de A, AB y cancha completa; C/D siguen disponibles.
+7. Mostrar el cierre automático de la segunda, el historial y la ocupación de A, AB y cancha completa; C/D siguen disponibles. El panel lista las solicitudes afectadas y permite preparar un WhatsApp personalizado para cada cliente.
 8. Cambiar la segunda a otro horario y reabrirla, conservando cliente e historial.
 
 La apertura de enlaces WhatsApp no envía mensajes automáticamente. La presentación puede mostrar el enlace y el texto sin contactar a la empresa.
 
 ## Implementado
 
-Catálogo persistente, disponibilidad por sectores, precios semanales/especiales, clientes por celular, solicitudes web/internas, inicio de sesión, permisos por sede, bandeja, notas, edición, reapertura, verificación manual de pago completo, confirmación transaccional, cierre de competidores e historial.
+Catálogo persistente, disponibilidad por sectores, precios semanales/especiales, clientes por celular, solicitudes web/internas, inicio de sesión, permisos por sede, bandeja, notas, edición, reapertura, verificación manual de pago completo, confirmación transaccional, cierre de competidores e historial. Al confirmar una reserva, el panel muestra las solicitudes que perdieron disponibilidad y permite preparar un mensaje personalizado de WhatsApp para cada cliente.
 
 Los datos iniciales se mantienen en PostgreSQL y las migraciones; el catálogo y las tarifas pueden actualizarse. No se han validado todas las reglas comerciales con la operación privada de la empresa.
 

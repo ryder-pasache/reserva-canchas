@@ -148,12 +148,12 @@ public class BookingService {
         db.update("INSERT INTO payments(reservation_id,amount,method,reference,verified_by) VALUES (?,?,?,?,?)",reservation,price,form.method(),form.reference(),userId);
         db.update("UPDATE requests SET status='RESERVED',updated_at=now() WHERE id=?",id);
         history(id,username,"Reserva confirmada","Pago completo verificado: S/ "+price+" · "+form.method()+" · Operación: "+Objects.toString(form.reference(),""));
-        var conflicts=db.queryForList("SELECT q.id FROM requests q WHERE q.id<>? AND q.date=? AND q.start_hour<? AND q.end_hour>? AND q.status IN ('NEW','CONTACTED','AWAITING_PAYMENT') AND EXISTS(SELECT 1 FROM space_sectors a JOIN space_sectors b ON a.sector_id=b.sector_id WHERE a.space_id=q.space_id AND b.space_id=?)",id,date,end,start,space);
+        var conflicts=db.queryForList("SELECT q.id,q.code,c.name AS customer_name,c.phone,q.date,q.start_hour,q.end_hour,s.name AS space_name,si.name AS site_name FROM requests q JOIN customers c ON c.id=q.customer_id JOIN spaces s ON s.id=q.space_id JOIN physical_fields f ON f.id=s.field_id JOIN sites si ON si.id=f.site_id WHERE q.id<>? AND q.date=? AND q.start_hour<? AND q.end_hour>? AND q.status IN ('NEW','CONTACTED','AWAITING_PAYMENT') AND EXISTS(SELECT 1 FROM space_sectors a JOIN space_sectors b ON a.sector_id=b.sector_id WHERE a.space_id=q.space_id AND b.space_id=?)",id,date,end,start,space);
         for(var conflict:conflicts) {
             long closed=((Number)conflict.get("id")).longValue();
             db.update("UPDATE requests SET status='UNAVAILABLE',updated_at=now() WHERE id=?",closed);
             history(closed,username,"Cierre por falta de disponibilidad","El horario se ocupó con la reserva "+request.get("code")+". Contactar al cliente para ofrecer otro horario.");
         }
-        return Map.of("reservationId",reservation,"closedRequests",conflicts.size(),"message","Reserva confirmada. Disponibilidad actualizada.");
+        return Map.of("reservationId",reservation,"closedRequests",conflicts.size(),"affectedRequests",conflicts,"message","Reserva confirmada. Disponibilidad actualizada.");
     }
 }
